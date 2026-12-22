@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroFresh Import Export Pvt. Ltd. | Global Agricultural Suppliers</title>
+    <meta name="description" content="Global suppliers of premium garlic, onions, potatoes, ginger, and tomatoes — delivering farm freshness worldwide.">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Configuration with Agricultural Theme Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#14532d', // Deep forest green
+                            dark: '#0f3f22',
+                            light: '#166534',
+                        },
+                        emeraldBrand: {
+                            DEFAULT: '#16a34a', // Vibrant emerald green
+                            hover: '#15803d',
+                        },
+                        harvest: {
+                            DEFAULT: '#d97706', // Warm harvest amber/gold
+                            hover: '#b45309',
+                            light: '#fef3c7',
+                        },
+                        sage: {
+                            DEFAULT: '#f0fdf4', // Soft sage tint background
+                            border: '#dcfce7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth FAQ Accordion Transition */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-in-out, opacity 0.35s ease-in-out;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Subtle card hover elevation */
+        .hover-lift {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(20, 83, 45, 0.1), 0 8px 10px -6px rgba(20, 83, 45, 0.08);
+        }
+
+        /* Toast Notification Animation */
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-show {
+            animation: slideInUp 0.35s ease forwards;
+        }
+
+        /* Pulse effect for floating WhatsApp button */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+        .whatsapp-pulse {
+            animation: pulse-ring 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-700 font-sans antialiased selection:bg-emeraldBrand selection:text-white">
+
+    <!-- =================================================================
+         EASY EDIT CONFIGURATION:
+         Change company details, phone numbers, email, and WhatsApp below
+         or directly inside the HTML sections marked with comments.
+    ================================================================== -->
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand Name -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-forest flex items-center justify-center text-white shadow-md group-hover:bg-emeraldBrand transition-colors">
+                        <i class="fa-solid fa-leaf text-xl text-harvest-light"></i>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-display font-extrabold text-lg sm:text-xl text-forest tracking-tight">AGROFRESH</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-harvest uppercase tracking-widest">Import Export Pvt. Ltd.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+                    <a href="#home" class="hover:text-emeraldBrand transition-colors">Home</a>
+                    <a href="#about" class="hover:text-emeraldBrand transition-colors">About</a>
+                    <a href="#why-us" class="hover:text-emeraldBrand transition-colors">Our Team</a>
+                    <a href="#products" class="hover:text-emeraldBrand transition-colors">Products</a>
+                    <a href="#services" class="hover:text-emeraldBrand transition-colors">Services</a>
+                    <a href="#faq" class="hover:text-emeraldBrand transition-colors">FAQ</a>
+                    <a href="#contact" class="hover:text-emeraldBrand transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <!-- Edit Phone Number Here -->
+                    <a href="tel:+919876543210" class="flex items-center gap-2 text-sm font-semibold text-forest hover:text-emeraldBrand px-3 py-2 rounded-lg transition-colors">
+                        <i class="fa-solid fa-phone text-emeraldBrand"></i>
+                        <span>+91 98765 43210</span>
+                    </a>
+                    <button onclick="openQuoteModal()" class="bg-harvest hover:bg-harvest-hover text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                        <span>Get Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-forest hover:bg-sage transition-colors">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-sage hover:text-forest">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-sage hover:text-forest">About</a>
+                <a href="#why-us" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-sage hover:text-forest">Our Team</a>
+                <a href="#products" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-sage hover:text-forest">Products</a>
+                <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-sage hover:text-forest">Services</a>
+                <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-sage hover:text-forest">FAQ</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-sage hover:text-forest">Contact</a>
+                <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                    <a href="tel:+919876543210" class="w-full text-center py-2.5 rounded-xl bg-sage text-forest font-semibold">
+                        <i class="fa-solid fa-phone mr-2 text-emeraldBrand"></i>+91 98765 43210
+                    </a>
+                    <button onclick="openQuoteModal(); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-harvest text-white font-semibold shadow-md">
+                        Request a Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-forest">
+        <!-- High-Res Agricultural Background Image with Fallback -->
+        <img 
+            src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80" 
+            alt="Fresh agricultural farmland at sunrise"
+            onerror="this.src='https://placehold.co/1920x1080/14532d/ffffff?text=AgroFresh+Exports'"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+        >
+        <!-- Rich Dark Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/80 to-forest/45"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-harvest-light px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Trusted Global Agricultural Exporter from India</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.15] tracking-tight mb-6">
+                    Delivering Farm Freshness <span class="text-harvest-light">Worldwide</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-emerald-50/90 leading-relaxed mb-9 max-w-2xl">
+                    Global suppliers of premium garlic, onions, potatoes, ginger and tomatoes — delivering farm freshness worldwide.
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openQuoteModal()" class="bg-harvest hover:bg-harvest-hover text-white font-semibold px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2.5 text-base">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Get Quote</span>
+                    </button>
+                    <a href="tel:+919876543210" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2.5 text-base">
+                        <i class="fa-solid fa-phone text-harvest-light"></i>
+                        <span>Call: +91 98765 43210</span>
+                    </a>
+                </div>
+
+                <!-- Trust Badges Strip -->
+                <div class="mt-12 pt-8 border-t border-white/15 flex flex-wrap gap-6 sm:gap-10 text-emerald-50/90 text-sm">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-certificate text-harvest-light text-lg"></i>
+                        <span>APEDA &amp; IEC Certified</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-ship text-harvest-light text-lg"></i>
+                        <span>15+ Export Countries</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-seedling text-harvest-light text-lg"></i>
+                        <span>100% Farm-Direct Quality</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT US SECTION ("A Few Words About Us") -->
+    <section id="about" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Image Column -->
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-sage">
+                        <img 
+                            src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Freshly harvested agricultural produce"
+                            onerror="this.src='https://placehold.co/800x600/f0fdf4/14532d?text=AgroFresh+About+Us'"
+                            class="w-full h-[400px] sm:h-[460px] object-cover"
+                        >
+                    </div>
+                    <!-- Floating Motto Badge -->
+                    <div class="absolute -bottom-6 -right-2 sm:right-6 bg-forest text-white p-5 rounded-2xl shadow-xl max-w-[260px]">
+                        <p class="text-[11px] uppercase tracking-widest text-harvest-light font-semibold mb-1">Our Guiding Motto</p>
+                        <p class="font-display font-bold text-sm leading-snug">
+                            "ENRICHING FUTURES through excellence in exports"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Text Column -->
+                <div class="pt-6 lg:pt-0">
+                    <span class="inline-block text-emeraldBrand font-bold text-sm uppercase tracking-wider mb-3">
+                        A Few Words About Us
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest leading-tight mb-6">
+                        Connecting India’s Finest Farms to Global Markets
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-5">
+                        <strong>AgroFresh Import Export Pvt. Ltd.</strong> is a premier agricultural trading and export enterprise dedicated to supplying the highest grade fresh onions, garlic, potatoes, ginger, and tomatoes to international buyers across the Middle East, Asia, Europe, and Africa.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        Backed by visionary leadership and direct partnerships with over 500+ progressive farmers, our mission is to uphold strict food safety, sustainable farming, and transparent global trade. From grading and curing at origin to cold-chain container loading, every shipment reflects our promise of freshness.
+                    </p>
+
+                    <!-- Key Highlights -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-sage border border-sage-border rounded-2xl p-4">
+                            <p class="font-display font-extrabold text-2xl text-forest">500+</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium">Partner Farmers</p>
+                        </div>
+                        <div class="bg-sage border border-sage-border rounded-2xl p-4">
+                            <p class="font-display font-extrabold text-2xl text-forest">10,000+</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium">Metric Tons Exported</p>
+                        </div>
+                    </div>
+
+                    <a href="#products" class="inline-flex items-center gap-2 bg-forest hover:bg-emeraldBrand text-white font-semibold px-7 py-3.5 rounded-xl shadow-md transition-all">
+                        <span>Read More</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US SECTION (3 Feature Cards) -->
+    <section id="why-us" class="py-20 bg-sage border-y border-sage-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emeraldBrand font-bold text-sm uppercase tracking-wider">Why Choose Us</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest mt-2 mb-4">
+                    Your Reliable Partner in Agri Exports
+                </h2>
+                <p class="text-slate-600">
+                    We combine agricultural expertise with streamlined export logistics to deliver uncompromising value on every container.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Certified Experts -->
+                <div class="bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-sage flex items-center justify-center text-emeraldBrand text-2xl mb-6">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-3">Certified Experts</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Our experienced agronomists and export specialists hold APEDA, IEC, FSSAI, and Phytosanitary accreditations, ensuring every consignment meets international compliance.
+                    </p>
+                </div>
+
+                <!-- Card 2: Quality Services -->
+                <div class="bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-harvest-light/60 flex items-center justify-center text-harvest text-2xl mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-3">Quality Services</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Rigorous multi-stage sorting, moisture control, moisture-resistant mesh/jute packaging, and timely port dispatch ensure produce arrives fresh with maximum shelf life.
+                    </p>
+                </div>
+
+                <!-- Card 3: Affordable Pricing -->
+                <div class="bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-sage flex items-center justify-center text-forest text-2xl mb-6">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-3">Affordable Pricing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Direct farm-gate procurement eliminates middlemen, allowing us to offer highly competitive FOB &amp; CIF pricing without ever compromising on product grade.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. EXPERIENCE BANNER -->
+    <section class="relative py-20 lg:py-24 bg-forest overflow-hidden">
+        <img 
+            src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=1920&q=80" 
+            alt="Fresh red onions harvest background"
+            onerror="this.src='https://placehold.co/1920x600/14532d/ffffff?text=5+Years+Experience'"
+            class="absolute inset-0 w-full h-full object-cover opacity-30"
+        >
+        <div class="absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/85 to-forest/95"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-harvest/20 border border-harvest/40 text-harvest-light text-xs font-bold uppercase tracking-widest mb-4">
+                Proven Track Record
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-5">
+                5+ Years Of Experience In Onion &amp; Agri Trading
+            </h2>
+            <p class="text-emerald-50/90 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+                From domestic wholesale markets to global container shipments, our expertise guarantees smooth documentation, timely delivery, and consistent crop quality year-round.
+            </p>
+            <button onclick="openQuoteModal()" class="bg-harvest hover:bg-harvest-hover text-white font-semibold px-8 py-4 rounded-xl shadow-lg transition-all inline-flex items-center gap-2">
+                <span>Partner With Us Today</span>
+                <i class="fa-solid fa-handshake"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- 6. OUR AGRICULTURAL PRODUCTS SECTION -->
+    <section id="products" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-emeraldBrand font-bold text-sm uppercase tracking-wider">Export Catalogue</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest mt-2 mb-4">
+                    Our Agricultural Products
+                </h2>
+                <p class="text-slate-600">
+                    Handpicked, machine-graded, and packed to meet global import standards. Filter by category below to explore our fresh produce range.
+                </p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="product-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-forest text-white shadow-md">
+                    All Products
+                </button>
+                <button data-filter="fresh-produce" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sage text-forest hover:bg-emeraldBrand/10">
+                    Fresh Produce
+                </button>
+                <button data-filter="root-crops" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sage text-forest hover:bg-emeraldBrand/10">
+                    Root Crops
+                </button>
+                <button data-filter="spices-alliums" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sage text-forest hover:bg-emeraldBrand/10">
+                    Spices / Alliums
+                </button>
+            </div>
+
+            <!-- Responsive Products Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+
+                <!-- Product 1: Farm Fresh Onions -->
+                <div class="product-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover-lift flex flex-col" data-category="spices-alliums fresh-produce">
+                    <div class="relative h-56 overflow-hidden bg-sage">
+                        <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=800&q=80" alt="Farm Fresh Onions" onerror="this.src='https://placehold.co/600x400/f0fdf4/14532d?text=Fresh+Onions'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">Spices / Alliums</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Farm Fresh Onions</h3>
+                        <p class="text-slate-600 text-sm mb-4 flex-1">
+                            Firm, pungent Nasik red and pink onions known for rich flavor and extended storage life during sea transit.
+                        </p>
+                        <div class="bg-sage rounded-2xl p-4 mb-5 space-y-1.5 text-xs text-slate-700 border border-sage-border">
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Grade:</span><span>45mm – 70mm+ (Export A-Grade)</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Packaging:</span><span>5kg / 10kg / 25kg / 50kg Mesh Bags</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">MOQ:</span><span>1 x 40ft Reefer (28 MT)</span></div>
+                        </div>
+                        <button onclick="openQuoteModal('Farm Fresh Onions')" class="w-full py-3 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Request Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Premium Garlic -->
+                <div class="product-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover-lift flex flex-col" data-category="spices-alliums">
+                    <div class="relative h-56 overflow-hidden bg-sage">
+                        <img src="https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=800&q=80" alt="Premium Garlic" onerror="this.src='https://placehold.co/600x400/f0fdf4/14532d?text=Premium+Garlic'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">Spices / Alliums</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Premium Garlic</h3>
+                        <p class="text-slate-600 text-sm mb-4 flex-1">
+                            Well-cured, bold white garlic bulbs packed with intense aroma and high oil content for culinary and industrial use.
+                        </p>
+                        <div class="bg-sage rounded-2xl p-4 mb-5 space-y-1.5 text-xs text-slate-700 border border-sage-border">
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Grade:</span><span>4.0cm – 6.0cm (Sorted White)</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Packaging:</span><span>10kg / 20kg Mesh Bags or Cartons</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">MOQ:</span><span>1 x 20ft Container (12 MT)</span></div>
+                        </div>
+                        <button onclick="openQuoteModal('Premium Garlic')" class="w-full py-3 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Request Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Quality Potatoes -->
+                <div class="product-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover-lift flex flex-col" data-category="root-crops fresh-produce">
+                    <div class="relative h-56 overflow-hidden bg-sage">
+                        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80" alt="Quality Potatoes" onerror="this.src='https://placehold.co/600x400/f0fdf4/14532d?text=Quality+Potatoes'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-harvest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">Root Crops</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Quality Potatoes</h3>
+                        <p class="text-slate-600 text-sm mb-4 flex-1">
+                            Clean, soil-free Jyoti and LR varieties ideal for both fresh retail markets and commercial food processing.
+                        </p>
+                        <div class="bg-sage rounded-2xl p-4 mb-5 space-y-1.5 text-xs text-slate-700 border border-sage-border">
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Grade:</span><span>45mm+ Uniform Table Grade</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Packaging:</span><span>10kg / 25kg / 50kg Jute or Mesh</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">MOQ:</span><span>1 x 40ft Reefer (28 MT)</span></div>
+                        </div>
+                        <button onclick="openQuoteModal('Quality Potatoes')" class="w-full py-3 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Request Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Organic Ginger -->
+                <div class="product-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover-lift flex flex-col" data-category="root-crops spices-alliums">
+                    <div class="relative h-56 overflow-hidden bg-sage">
+                        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80" alt="Organic Ginger" onerror="this.src='https://placehold.co/600x400/f0fdf4/14532d?text=Organic+Ginger'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-harvest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">Root Crops</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Organic Ginger</h3>
+                        <p class="text-slate-600 text-sm mb-4 flex-1">
+                            Washed, golden-skinned fresh ginger rhizomes harvested at peak maturity with low fiber and bold spice.
+                        </p>
+                        <div class="bg-sage rounded-2xl p-4 mb-5 space-y-1.5 text-xs text-slate-700 border border-sage-border">
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Grade:</span><span>150g+ Export Washed</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Packaging:</span><span>10kg / 15kg Corrugated Boxes</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">MOQ:</span><span>1 x 20ft Reefer (12 MT)</span></div>
+                        </div>
+                        <button onclick="openQuoteModal('Organic Ginger')" class="w-full py-3 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Request Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 5: Vine-Ripe Tomatoes -->
+                <div class="product-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover-lift flex flex-col" data-category="fresh-produce">
+                    <div class="relative h-56 overflow-hidden bg-sage">
+                        <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80" alt="Vine-Ripe Tomatoes" onerror="this.src='https://placehold.co/600x400/f0fdf4/14532d?text=Vine+Tomatoes'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-emeraldBrand/90 text-white text-xs font-semibold px-3 py-1 rounded-full">Fresh Produce</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Vine-Ripe Tomatoes</h3>
+                        <p class="text-slate-600 text-sm mb-4 flex-1">
+                            Vibrant red, thick-walled hybrid tomatoes carefully harvested at optimal color stages for fresh export markets.
+                        </p>
+                        <div class="bg-sage rounded-2xl p-4 mb-5 space-y-1.5 text-xs text-slate-700 border border-sage-border">
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Grade:</span><span>55mm – 75mm (Firm Red/Turning)</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">Packaging:</span><span>5kg / 7kg Ventilated Cartons</span></div>
+                            <div class="flex justify-between"><span class="font-semibold text-forest">MOQ:</span><span>1 x 20ft Reefer (10 MT)</span></div>
+                        </div>
+                        <button onclick="openQuoteModal('Vine-Ripe Tomatoes')" class="w-full py-3 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Request Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 6: Custom Export Order CTA Card -->
+                <div class="product-card bg-gradient-to-br from-forest to-forest-dark rounded-3xl p-8 text-white shadow-md flex flex-col justify-center items-center text-center" data-category="fresh-produce root-crops spices-alliums">
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-harvest-light text-3xl mb-5">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-3">Need Mixed Containers?</h3>
+                    <p class="text-emerald-100 text-sm mb-6 leading-relaxed">
+                        We customize packaging, private labeling, and mixed vegetable loads tailored to your destination port requirements.
+                    </p>
+                    <button onclick="openQuoteModal('Mixed Container / Custom Order')" class="bg-harvest hover:bg-harvest-hover text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition-all w-full">
+                        Request Custom Quote
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. OUR SERVICES SECTION (6 Numbered Cards) -->
+    <section id="services" class="py-20 lg:py-24 bg-sage border-y border-sage-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emeraldBrand font-bold text-sm uppercase tracking-wider">End-to-End Capabilities</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest mt-2 mb-4">
+                    Our Services
+                </h2>
+                <p class="text-slate-600">
+                    Seamless farm-to-port execution designed to protect freshness and maximize profitability for our global partners.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Service 01 -->
+                <div class="group bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift relative overflow-hidden">
+                    <span class="absolute top-5 right-6 font-display font-extrabold text-5xl text-sage-border group-hover:text-emeraldBrand/15 transition-colors">01</span>
+                    <div class="w-12 h-12 rounded-xl bg-sage text-forest group-hover:bg-forest group-hover:text-white flex items-center justify-center text-xl mb-5 transition-colors">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Trading</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Transparent domestic and international agricultural trading backed by real-time mandi pricing and reliable crop sourcing.
+                    </p>
+                </div>
+
+                <!-- Service 02 -->
+                <div class="group bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift relative overflow-hidden">
+                    <span class="absolute top-5 right-6 font-display font-extrabold text-5xl text-sage-border group-hover:text-emeraldBrand/15 transition-colors">02</span>
+                    <div class="w-12 h-12 rounded-xl bg-sage text-forest group-hover:bg-forest group-hover:text-white flex items-center justify-center text-xl mb-5 transition-colors">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Packaging</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Export-grade leno mesh bags, jute sacks, and ventilated corrugated cartons with custom buyer branding and palletization.
+                    </p>
+                </div>
+
+                <!-- Service 03 -->
+                <div class="group bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift relative overflow-hidden">
+                    <span class="absolute top-5 right-6 font-display font-extrabold text-5xl text-sage-border group-hover:text-emeraldBrand/15 transition-colors">03</span>
+                    <div class="w-12 h-12 rounded-xl bg-sage text-forest group-hover:bg-forest group-hover:text-white flex items-center justify-center text-xl mb-5 transition-colors">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Stocking</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Well-ventilated warehouses and cold storage facilities ensuring uninterrupted year-round supply even during off-seasons.
+                    </p>
+                </div>
+
+                <!-- Service 04 -->
+                <div class="group bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift relative overflow-hidden">
+                    <span class="absolute top-5 right-6 font-display font-extrabold text-5xl text-sage-border group-hover:text-emeraldBrand/15 transition-colors">04</span>
+                    <div class="w-12 h-12 rounded-xl bg-sage text-forest group-hover:bg-forest group-hover:text-white flex items-center justify-center text-xl mb-5 transition-colors">
+                        <i class="fa-solid fa-ship"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Exporting</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Full-service sea and air freight logistics, customs clearance, fumigation, and phytosanitary documentation for global ports.
+                    </p>
+                </div>
+
+                <!-- Service 05 -->
+                <div class="group bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift relative overflow-hidden">
+                    <span class="absolute top-5 right-6 font-display font-extrabold text-5xl text-sage-border group-hover:text-emeraldBrand/15 transition-colors">05</span>
+                    <div class="w-12 h-12 rounded-xl bg-sage text-forest group-hover:bg-forest group-hover:text-white flex items-center justify-center text-xl mb-5 transition-colors">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Marketing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Strategic market intelligence and distribution partnerships helping brands expand their presence in emerging global markets.
+                    </p>
+                </div>
+
+                <!-- Service 06 -->
+                <div class="group bg-white rounded-3xl p-8 border border-sage-border shadow-sm hover-lift relative overflow-hidden">
+                    <span class="absolute top-5 right-6 font-display font-extrabold text-5xl text-sage-border group-hover:text-emeraldBrand/15 transition-colors">06</span>
+                    <div class="w-12 h-12 rounded-xl bg-sage text-forest group-hover:bg-forest group-hover:text-white flex items-center justify-center text-xl mb-5 transition-colors">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Social Responsibility</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Empowering rural farming communities through fair pricing, sustainable agriculture training, and eco-friendly practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. INTERACTIVE FAQ ACCORDION -->
+    <section id="faq" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-emeraldBrand font-bold text-sm uppercase tracking-wider">Got Questions?</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest mt-2 mb-4">
+                    Frequently Asked Questions
+                </h2>
+                <p class="text-slate-600">
+                    Quick answers about our export certifications, minimum order quantities, packaging, and international shipping terms.
+                </p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-sage border border-sage-border rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest hover:text-emeraldBrand transition-colors">
+                        <span>What is your Minimum Order Quantity (MOQ)?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-emeraldBrand transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm leading-relaxed">
+                        Our standard MOQ is <strong>1 x 20ft container</strong> (approx. 10–12 MT for garlic/ginger/tomatoes) or <strong>1 x 40ft reefer container</strong> (approx. 28 MT for onions/potatoes). We also accommodate trial orders and mixed-vegetable containers upon request.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-sage border border-sage-border rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest hover:text-emeraldBrand transition-colors">
+                        <span>Which export certifications do you hold?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-emeraldBrand transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm leading-relaxed">
+                        AgroFresh Import Export Pvt. Ltd. is fully registered and certified with <strong>APEDA</strong> (Agricultural &amp; Processed Food Products Export Development Authority), <strong>IEC</strong> (Import Export Code), <strong>FSSAI</strong>, and <strong>GST</strong>. Every shipment is accompanied by a Phytosanitary Certificate and Certificate of Origin.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-sage border border-sage-border rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest hover:text-emeraldBrand transition-colors">
+                        <span>What packaging standards do you offer?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-emeraldBrand transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm leading-relaxed">
+                        We provide durable, breathable packaging tailored to prevent spoilage during transit: <strong>5kg, 10kg, 25kg, and 50kg leno mesh bags</strong> or jute sacks for onions/potatoes, and <strong>5kg–15kg ventilated corrugated cartons</strong> for tomatoes and ginger. Private labeling is also available.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-sage border border-sage-border rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest hover:text-emeraldBrand transition-colors">
+                        <span>Which shipping terms (Incoterms) do you support?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-emeraldBrand transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm leading-relaxed">
+                        We primarily ship under <strong>FOB (Free On Board)</strong>, <strong>CIF (Cost, Insurance &amp; Freight)</strong>, and <strong>CFR (Cost &amp; Freight)</strong> from major Indian ports including Nhava Sheva (JNPT) and Mundra. Air freight can also be arranged for urgent fresh produce orders.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-sage border border-sage-border rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest hover:text-emeraldBrand transition-colors">
+                        <span>What are your accepted payment terms?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-emeraldBrand transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm leading-relaxed">
+                        For new partners, we accept <strong>Irrevocable L/C (Letter of Credit) at sight</strong> or <strong>T/T (Telegraphic Transfer)</strong> with 30%–50% advance upon order confirmation and the balance against a scanned copy of the Bill of Lading (BL).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. COMPREHENSIVE FOOTER -->
+    <footer id="contact" class="bg-forest text-emerald-50 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+
+                <!-- Column 1: About Blurb -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-harvest-light">
+                            <i class="fa-solid fa-leaf text-lg"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="font-display font-extrabold text-lg text-white block">AGROFRESH</span>
+                            <span class="text-[10px] font-semibold text-harvest-light uppercase tracking-widest">Import Export Pvt. Ltd.</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-emerald-100/80 leading-relaxed mb-6">
+                        Global suppliers of premium onions, garlic, potatoes, ginger, and tomatoes. Enriching futures through excellence in agricultural exports.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-harvest flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-harvest flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-harvest flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                        <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-emeraldBrand flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-5">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-emerald-100/80">
+                        <li><a href="#home" class="hover:text-harvest-light transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-harvest-light transition-colors">About Us</a></li>
+                        <li><a href="#why-us" class="hover:text-harvest-light transition-colors">Why Choose Us</a></li>
+                        <li><a href="#services" class="hover:text-harvest-light transition-colors">Our Services</a></li>
+                        <li><a href="#faq" class="hover:text-harvest-light transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Products -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-5">Our Products</h4>
+                    <ul class="space-y-2.5 text-sm text-emerald-100/80">
+                        <li><a href="#products" class="hover:text-harvest-light transition-colors">Farm Fresh Onions</a></li>
+                        <li><a href="#products" class="hover:text-harvest-light transition-colors">Premium Garlic</a></li>
+                        <li><a href="#products" class="hover:text-harvest-light transition-colors">Quality Potatoes</a></li>
+                        <li><a href="#products" class="hover:text-harvest-light transition-colors">Organic Ginger</a></li>
+                        <li><a href="#products" class="hover:text-harvest-light transition-colors">Vine-Ripe Tomatoes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Full Contact Info (Easy to Edit) -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-5">Contact Info</h4>
+                    <ul class="space-y-4 text-sm text-emerald-100/85">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-harvest-light mt-1"></i>
+                            <span>Plot No. 42, Agro Export Park,<br>Nashik / Nagpur, Maharashtra, India - 440001</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-phone text-harvest-light mt-1"></i>
+                            <div class="flex flex-col gap-1">
+                                <a href="tel:+919876543210" class="hover:text-harvest-light transition-colors">+91 98765 43210</a>
+                                <a href="tel:+919876543211" class="hover:text-harvest-light transition-colors">+91 98765 43211</a>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-harvest-light"></i>
+                            <a href="mailto:exports@agrofresh.example.com" class="hover:text-harvest-light transition-colors break-all">exports@agrofresh.example.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright Notice -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/60">
+                <p>&copy; <span id="current-year"></span> AgroFresh Import Export Pvt. Ltd. All rights reserved.</p>
+                <p>Built with quality &amp; care for global agricultural trade.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 10. FLOATING WHATSAPP QUICK-CHAT BUTTON -->
+    <!-- Edit your WhatsApp number in the href below (format: country code + number, no + or spaces) -->
+    <a 
+        href="https://wa.me/919876543210?text=Hello%20AgroFresh%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20exports." 
+        target="_blank" 
+        rel="noopener" 
+        aria-label="Chat on WhatsApp"
+        class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl whatsapp-pulse hover:scale-110 transition-transform"
+    >
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- INTERACTIVE REQUEST-A-QUOTE MODAL -->
+    <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-[slideInUp_0.25s_ease]">
+            <!-- Modal Header -->
+            <div class="bg-forest text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-xl">Request a Quote</h3>
+                    <p class="text-xs text-emerald-100 mt-0.5">Get competitive FOB / CIF pricing within 24 hours.</p>
+                </div>
+                <button onclick="closeQuoteModal()" aria-label="Close Modal" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Quote Form -->
+            <!-- To connect to a real backend later (e.g., Formspree), add action="YOUR_ENDPOINT" method="POST" -->
+            <form id="quote-form" class="p-6 space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-forest mb-1.5" for="q-name">Full Name *</label>
+                        <input type="text" id="q-name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand focus:border-emeraldBrand">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-forest mb-1.5" for="q-phone">Phone / WhatsApp *</label>
+                        <input type="tel" id="q-phone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand focus:border-emeraldBrand">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-forest mb-1.5" for="q-email">Email Address *</label>
+                    <input type="email" id="q-email" required placeholder="buyer@company.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand focus:border-emeraldBrand">
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-forest mb-1.5" for="q-product">Product *</label>
+                        <select id="q-product" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emeraldBrand focus:border-emeraldBrand">
+                            <option value="Farm Fresh Onions">Farm Fresh Onions</option>
+                            <option value="Premium Garlic">Premium Garlic</option>
+                            <option value="Quality Potatoes">Quality Potatoes</option>
+                            <option value="Organic Ginger">Organic Ginger</option>
+                            <option value="Vine-Ripe Tomatoes">Vine-Ripe Tomatoes</option>
+                            <option value="Mixed Container / Custom Order">Mixed Container / Custom Order</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-forest mb-1.5" for="q-qty">Quantity (MT / Containers)</label>
+                        <input type="text" id="q-qty" placeholder="e.g., 1 x 40ft Reefer" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand focus:border-emeraldBrand">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-forest mb-1.5" for="q-message">Additional Requirements</label>
+                    <textarea id="q-message" rows="3" placeholder="Destination port, packaging preference (mesh/carton), Incoterm (FOB/CIF)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand focus:border-emeraldBrand resize-none"></textarea>
+                </div>
+
+                <p id="form-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-harvest hover:bg-harvest-hover text-white font-semibold shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Submit Quote Request</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST CONFIRMATION MESSAGE -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-3 bg-forest text-white px-6 py-3.5 rounded-2xl shadow-2xl border border-emeraldBrand/40 text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-emeraldBrand text-lg bg-white rounded-full"></i>
+        <span id="toast-message">Your quote request has been sent successfully!</span>
+    </div>
+
+    <!-- =================================================================
+         VANILLA JAVASCRIPT FOR INTERACTIVITY
+    ================================================================== -->
+    <script>
+        // Set current year in footer automatically
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- Mobile Navigation Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        // --- Product Category Filtering ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button style
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-forest', 'text-white', 'shadow-md');
+                    b.classList.add('bg-sage', 'text-forest');
+                });
+                btn.classList.add('bg-forest', 'text-white', 'shadow-md');
+                btn.classList.remove('bg-sage', 'text-forest');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    const categories = card.getAttribute('data-category');
+                    if (filterValue === 'all' || categories.includes(filterValue)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // --- Interactive FAQ Accordion ---
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const currentItem = toggle.parentElement;
+                const isActive = currentItem.classList.contains('active');
+
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Toggle clicked item
+                if (!isActive) {
+                    currentItem.classList.add('active');
+                }
+            });
+        });
+
+        // --- Request-a-Quote Modal Controls ---
+        const quoteModal = document.getElementById('quote-modal');
+        const quoteForm = document.getElementById('quote-form');
+        const productSelect = document.getElementById('q-product');
+        const formError = document.getElementById('form-error');
+
+        function openQuoteModal(preselectedProduct = '') {
+            if (preselectedProduct) {
+                productSelect.value = preselectedProduct;
+            }
+            formError.classList.add('hidden');
+            quoteModal.classList.remove('hidden');
+            quoteModal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeQuoteModal() {
+            quoteModal.classList.add('hidden');
+            quoteModal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Close modal when clicking outside the dialog
+        quoteModal.addEventListener('click', (e) => {
+            if (e.target === quoteModal) {
+                closeQuoteModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !quoteModal.classList.contains('hidden')) {
+                closeQuoteModal();
+            }
+        });
+
+        // --- Toast Notification Helper ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex', 'toast-show');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex', 'toast-show');
+            }, 4000);
+        }
+
+        // --- Quote Form Client-Side Validation & Submission ---
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('q-name').value.trim();
+            const phone = document.getElementById('q-phone').value.trim();
+            const email = document.getElementById('q-email').value.trim();
+            const product = productSelect.value;
+
+            if (!name || !phone || !email) {
+                formError.textContent = 'Please fill in your name, phone number, and email address.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                formError.textContent = 'Please enter a valid email address.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            formError.classList.add('hidden');
+
+            // Success feedback (connect to Formspree / EmailJS / backend API for real emails)
+            closeQuoteModal();
+            quoteForm.reset();
+            showToast(`Thank you, ${name}! Your quote request for ${product} has been received.`);
+        });
+    </script>
+</body>
+</html>
